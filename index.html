@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pastel Sky Todo Calendar</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="app">
+<header>
+<div>
+<h1>Pastel Todo Calendar</h1>
+<p class="subtitle">날짜별 Todo를 주간/월간 캘린더와 리스트 표로 관리하고, 엑셀로 내려받거나 업로드해 갱신할 수 있어요.</p>
+</div>
+<div class="header-actions">
+<button class="ghost" id="prevBtn">이전</button>
+<button class="ghost" id="todayBtn">오늘</button>
+<button class="ghost" id="nextBtn">다음</button>
+</div>
+</header>
+<section class="panel">
+<div class="toolbar">
+<div class="mode-buttons">
+<button class="active" id="weekBtn">주간 뷰</button>
+<button id="monthBtn">월간 뷰</button>
+</div>
+<div class="display-buttons">
+<button class="active" id="calendarDisplayBtn">캘린더</button>
+<button id="tableDisplayBtn">리스트 표</button>
+</div>
+<strong id="periodLabel"></strong>
+</div>
+<div class="layout">
+<div>
+<div class="calendar-view" id="calendarView">
+<div class="calendar" id="calendar"></div>
+</div>
+<div class="list-view" id="listView">
+<table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>요일</th>
+<th>Todo</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody id="periodTableBody"></tbody>
+</table>
+</div>
+</div>
+<aside class="todo-card">
+<p class="selected-date" id="selectedDateLabel"></p>
+<h2>Todo 추가</h2>
+<form class="add-form" id="todoForm">
+<input autocomplete="off" id="todoInput" placeholder="할 일을 입력하세요" type="text"/>
+<button type="submit">추가</button>
+</form>
+<ul class="todo-list" id="todoList"></ul>
+</aside>
+</div>
+</section>
+<section class="excel-card">
+<h2>엑셀 가져오기 / 내보내기</h2>
+<div class="range-row">
+<input id="exportStart" type="date"/>
+<span>부터</span>
+<input id="exportEnd" type="date"/>
+<span>까지</span>
+<button id="downloadExcelBtn">기간 Todo 엑셀 다운로드</button>
+</div>
+<div class="excel-row" style="margin-top: 12px;">
+<label class="file-label" for="excelUpload">엑셀 업로드 후 갱신</label>
+<input accept=".xlsx,.xls,.csv" id="excelUpload" type="file"/>
+<button class="ghost" id="downloadTemplateBtn">업로드 양식 다운로드</button>
+<button class="danger" id="clearBtn">전체 삭제</button>
+</div>
+<p class="help">엑셀 컬럼은 <strong>날짜, Todo, 완료</strong> 형식입니다. 완료 값은 TRUE/FALSE, 완료/미완료, O/X, 1/0을 인식합니다. 업로드하면 기존 Todo는 업로드 파일 내용으로 교체됩니다.</p>
+<div class="message" id="message"></div>
+</section>
+
+<section class="excel-card note-app-card" id="noteApp">
+<h2>수업 필기노트</h2>
+<div class="range-row">
+<input autocomplete="off" id="noteTitleInput" placeholder="수업명 또는 필기 제목" type="text"/>
+<input id="noteDateInput" type="date"/>
+</div>
+<div class="range-row" style="margin-top: 12px;">
+<input autocomplete="off" id="noteTagInput" placeholder="태그 예: 수학, 중간고사" type="text"/>
+<button id="saveNoteBtn" type="button">필기 저장</button>
+<button class="ghost" id="newNoteBtn" type="button">새 필기</button>
+<button class="danger" id="deleteNoteBtn" type="button">선택 삭제</button>
+</div>
+<div style="margin-top: 12px;">
+<textarea id="noteContentInput" placeholder="수업 내용을 자유롭게 필기하세요." style="width: 100%; min-height: 220px; resize: vertical; border: 1px solid var(--line); border-radius: 18px; padding: 14px; font: inherit; color: var(--text); background: rgba(255,255,255,0.92); outline: none;"></textarea>
+</div>
+<div class="range-row" style="margin-top: 12px;">
+<input autocomplete="off" id="noteSearchInput" placeholder="필기 검색" type="text"/>
+<button class="ghost" id="exportNotesBtn" type="button">필기 JSON 백업</button>
+<label class="file-label" for="importNotesInput">필기 JSON 가져오기</label>
+<input accept=".json" id="importNotesInput" type="file"/>
+</div>
+<p class="help">수업 필기는 브라우저 LocalStorage에 저장됩니다. 제목, 날짜, 태그, 내용으로 검색할 수 있습니다.</p>
+<div class="message" id="noteMessage"></div>
+<div style="margin-top: 14px; overflow-x: auto;">
+<table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>제목</th>
+<th>태그</th>
+<th>미리보기</th>
+</tr>
+</thead>
+<tbody id="noteTableBody"></tbody>
+</table>
+</div>
+</section>
+</main>
+
+<script src="script.js"></script><script src="note.js"></script></body>
+</html>
